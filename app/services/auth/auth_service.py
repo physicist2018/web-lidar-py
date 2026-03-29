@@ -48,7 +48,7 @@ def create_access_token(data: dict, expires_delta: Optional[timedelta] = None):
     else:
         expire = datetime.utcnow() + timedelta(minutes=15)
     to_encode.update({"exp": expire})
-    encoded_jwt = jwt.encode(to_encode, settings.SECRET_KEY, algorithm="HS256")
+    encoded_jwt = jwt.encode(to_encode, settings.secret_key, algorithm="HS256")
     return encoded_jwt
 
 
@@ -56,7 +56,7 @@ class AuthService:
     def __init__(self, session: AsyncSession):
         self.session = session
 
-    async def register_user(self, username: str, email: str, password: str):
+    async def register_user(self, username: str, email: str, password: str) -> User:
         # Check if user already exists
         result = await self.session.execute(
             select(User).where((User.username == username) | (User.email == email))
