@@ -1,0 +1,3 @@
+"""
+NATS service module initialization.
+"""
